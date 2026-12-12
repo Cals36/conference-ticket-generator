@@ -24,7 +24,7 @@ Clone the repo and open `index.html` in a browser, or use the Live Server extens
 
 ## Acknowledgements
 
-Challenge and design by [Frontend Mentor](https://www.frontendmentor.io). Built with help from Claude, an AI assistant.
+Challenge and design by [Frontend Mentor](https://www.frontendmentor.io).
 
 ## Author
 
