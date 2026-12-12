@@ -1,0 +1,143 @@
+@font-face {
+  font-family: "Inconsolata";
+  src: url("./assets/fonts/Inconsolata-VariableFont_wdth,wght.ttf");
+  font-weight: 200 900;
+}
+
+/* Colours from the style guide */
+:root {
+  --white: hsl(0 0% 100%);
+  --grey: hsl(252 6% 83%);
+  --navy: hsl(248 70% 10%);
+  --orange: hsl(7 88% 67%);
+  --orange-dark: hsl(7 71% 60%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  font-family: "Inconsolata", monospace;
+  font-size: 1.125rem;
+  color: var(--white);
+  text-align: center;
+  background: var(--navy) url("./assets/images/background-mobile.png") center / cover;
+}
+
+main { padding: 2rem 1rem; }
+h1 { max-width: 45rem; margin: 2.5rem auto 1rem; font-size: clamp(1.9rem, 6vw, 3.1rem); line-height: 1.15; }
+.intro { max-width: 38rem; margin: 0 auto 2.5rem; color: var(--grey); font-size: 1.25rem; }
+.accent { color: var(--orange); overflow-wrap: anywhere; }
+
+form { max-width: 29rem; margin: auto; text-align: left; }
+.field { margin-bottom: 1.25rem; }
+label { display: block; margin-bottom: 0.6rem; font-size: 1.25rem; }
+
+input:not([type="file"]), .drop {
+  width: 100%;
+  border: 1px solid hsl(245 15% 58%);
+  border-radius: 0.75rem;
+  background: hsl(0 0% 100% / 0.08);
+  color: var(--white);
+  font: inherit;
+}
+input:not([type="file"]) { padding: 0.85rem 1rem; }
+input::placeholder { color: var(--grey); }
+
+.drop { position: relative; display: grid; justify-items: center; gap: 0.75rem; padding: 1rem; border-style: dashed; }
+.drop img { width: 3rem; height: 3rem; border-radius: 0.6rem; object-fit: cover; }
+.drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+
+.msg { margin-top: 0.5rem; font-size: 0.85rem; color: var(--grey); }
+.msg:empty { margin: 0; }
+.invalid .msg { color: var(--orange); }
+.invalid input:not([type="file"]), .invalid .drop { border-color: var(--orange); }
+
+button {
+  width: 100%;
+  padding: 0.9rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--orange);
+  color: var(--navy);
+  font: 800 1.25rem "Inconsolata", monospace;
+  cursor: pointer;
+}
+
+/* Hover and keyboard focus states */
+button:hover { background: var(--orange-dark); box-shadow: 0 4px 0 hsl(7 71% 45%); }
+input:not([type="file"]):hover, .drop:hover { background-color: hsl(0 0% 100% / 0.15); }
+button:focus-visible, input:focus-visible, .drop:focus-within, a:focus-visible {
+  outline: 2px solid var(--grey);
+  outline-offset: 3px;
+}
+#congrats:focus { outline: none; }
+
+/* Ticket: the SVG supplies the notched shape, percentages keep content inside it */
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* --w is the ticket's own width: % padding would be measured from the parent instead */
+  --w: min(100vw - 2rem, 34rem);
+  width: var(--w);
+  aspect-ratio: 600 / 280;
+  margin: auto;
+  padding: calc(var(--w) * 0.04) calc(var(--w) * 0.22) calc(var(--w) * 0.04) calc(var(--w) * 0.04);
+  background: url("./assets/images/pattern-ticket.svg") center / contain no-repeat;
+  text-align: left;
+}
+.ticket > div > img { width: 60%; }
+.person p:first-child { font-size: clamp(1rem, 4.5vw, 1.5rem); }
+.person { display: flex; align-items: center; gap: 0.75rem; overflow-wrap: anywhere; }
+#ticket-avatar { width: 18%; aspect-ratio: 1; border-radius: 0.5rem; object-fit: cover; }
+.small { color: var(--grey); font-size: clamp(0.7rem, 3vw, 1rem); }
+.small img { vertical-align: middle; width: 1em; }
+.number { position: absolute; right: 8%; top: 50%; transform: translate(50%, -50%) rotate(90deg); color: var(--grey); font-size: clamp(1rem, 4vw, 1.6rem); }
+
+footer { padding: 1rem; font-size: 0.75rem; }
+footer a { color: var(--orange); }
+
+@media (min-width: 48rem) {
+  body { background-image: url("./assets/images/background-desktop.png"); }
+}
+
+/* Decorative shapes: a fixed layer behind the content that never blocks clicks */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("./assets/images/pattern-squiggly-line-top.svg") right 12% / 35% no-repeat,
+    url("./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg") left bottom / 70% no-repeat,
+    url("./assets/images/pattern-circle.svg") left -3rem top -3rem / 11rem no-repeat,
+    url("./assets/images/pattern-circle.svg") right 15% top 65% / 11rem no-repeat,
+    url("./assets/images/pattern-lines.svg") center top / cover no-repeat;
+}
+
+/* Info icon beside the upload hint; it stays when the hint turns into an error */
+#avatar-msg::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  background: url("./assets/images/icon-info.svg") center / contain no-repeat;
+}
+
+@media (min-width: 48rem) {
+  body::before {
+    background-image:
+      url("./assets/images/pattern-squiggly-line-top.svg"),
+      url("./assets/images/pattern-squiggly-line-bottom-desktop.svg"),
+      url("./assets/images/pattern-circle.svg"),
+      url("./assets/images/pattern-circle.svg"),
+      url("./assets/images/pattern-lines.svg");
+    background-size: 18%, 48%, 12rem, 12rem, cover;
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Mentor | Conference ticket generator</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <img src="./assets/images/logo-full.svg" alt="Coding Conf">
+
+    <section id="form-view">
+      <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+      <p class="intro">Secure your spot at next year's biggest coding conference.</p>
+
+      <!-- novalidate: script.js shows our own error messages instead of the browser's -->
+      <form id="ticket-form" novalidate>
+        <div class="field">
+          <label for="avatar">Upload Avatar</label>
+          <div class="drop" id="drop">
+            <img id="preview" src="./assets/images/icon-upload.svg" alt="">
+            <span id="drop-text">Drag and drop or click to upload</span>
+            <!-- invisible but covers the box, so mouse, keyboard and drop all work -->
+            <input type="file" id="avatar" accept="image/png, image/jpeg" aria-describedby="avatar-msg" required>
+          </div>
+          <p class="msg" id="avatar-msg" aria-live="polite">Upload your photo (JPG or PNG, max size: 500KB).</p>
+        </div>
+
+        <div class="field">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" autocomplete="name" aria-describedby="full-name-msg" required>
+          <p class="msg" id="full-name-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" autocomplete="email" placeholder="example@email.com" aria-describedby="email-msg" required>
+          <p class="msg" id="email-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="github">GitHub Username</label>
+          <input type="text" id="github" placeholder="@yourusername" aria-describedby="github-msg" required>
+          <p class="msg" id="github-msg" aria-live="polite"></p>
+        </div>
+
+        <button type="submit">Generate My Ticket</button>
+      </form>
+    </section>
+
+    <section id="ticket-view" hidden>
+      <h1 id="congrats" tabindex="-1">Congrats, <span class="accent" data-out="name"></span>! Your ticket is ready.</h1>
+      <p class="intro">We've emailed your ticket to <span class="accent" data-out="email"></span> and will send updates in the run up to the event.</p>
+
+      <div class="ticket">
+        <div>
+          <img src="./assets/images/logo-full.svg" alt="Coding Conf">
+          <p class="small">Jan 31, 2025 / Austin, TX</p>
+        </div>
+        <div class="person">
+          <img id="ticket-avatar" src="" alt="Your avatar">
+          <div>
+            <p data-out="name"></p>
+            <p class="small"><img src="./assets/images/icon-github.svg" alt="GitHub: "> <span data-out="github"></span></p>
+          </div>
+        </div>
+        <p class="number" id="number"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="https://github.com/Cals36">Callon</a>.
+  </footer>
+</body>
+</html>
